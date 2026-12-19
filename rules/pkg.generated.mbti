@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "bobzhang/scrut/rules"
 
 import {
@@ -70,9 +70,7 @@ pub impl Eq for Rule
 pub impl Show for Rule
 
 #derive(Eq, @debug.Debug)
-pub struct WildMatch {
-  // private fields
-}
+type WildMatch
 pub fn WildMatch::matches(Self, String) -> Bool
 pub fn WildMatch::new(String) -> Self
 pub fn WildMatch::to_string(Self) -> String

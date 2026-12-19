@@ -1,3 +1,3 @@
 ///|
 /// The scrut.mbt version.
-pub let version : String = "0.1.5"
+pub let version : String = "0.1.6"

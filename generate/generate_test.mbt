@@ -38,7 +38,7 @@ fn outcome_for(
     line_number: 1,
     config: @config.TestCaseConfig::empty(),
   }
-  let output = { ..@exec.Output::new(Code(exit_code)), stdout, }
+  let output = { ..@exec.Output(Code(exit_code)), stdout, }
   {
     location: None,
     output,
@@ -69,7 +69,7 @@ fn regenerated_passes(
     Cram => @document.parse_cram(document)
   }
   guard parsed.testcases is [testcase] else { return false }
-  let output = { ..@exec.Output::new(Code(exit_code)), stdout, }
+  let output = { ..@exec.Output(Code(exit_code)), stdout, }
   @exec.validate(
     { ..testcase, config: @config.TestCaseConfig::empty(), },
     output,

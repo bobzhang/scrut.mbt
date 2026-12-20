@@ -40,17 +40,17 @@ pub impl Show for Expectation
 pub struct ExpectationMaker {
   cram_glob : Bool
 }
+pub fn ExpectationMaker::ExpectationMaker(cram_compat? : Bool) -> Self
 pub fn ExpectationMaker::make(Self, String, String, Bool, Bool, String) -> Expectation raise RuleError
-pub fn ExpectationMaker::new(cram_compat? : Bool) -> Self
 pub fn ExpectationMaker::parse(Self, String) -> Expectation raise RuleError
 
 pub struct RegexMatcher {
   expression : String
   // private fields
 }
+pub fn RegexMatcher::RegexMatcher(String) -> Self raise RuleError
 pub fn RegexMatcher::matches(Self, String) -> Bool
 pub fn RegexMatcher::matches_bytes(Self, BytesView) -> Bool
-pub fn RegexMatcher::new(String) -> Self raise RuleError
 
 pub enum Rule {
   Equal(String)
@@ -71,8 +71,8 @@ pub impl Show for Rule
 
 #derive(Eq, @debug.Debug)
 type WildMatch
+pub fn WildMatch::WildMatch(String) -> Self
 pub fn WildMatch::matches(Self, String) -> Bool
-pub fn WildMatch::new(String) -> Self
 pub fn WildMatch::to_string(Self) -> String
 
 // Type aliases

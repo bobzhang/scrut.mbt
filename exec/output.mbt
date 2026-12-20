@@ -45,7 +45,7 @@ pub(all) struct Output {
 }
 
 ///|
-pub fn Output::new(exit_code : ExitStatus) -> Output {
+pub fn Output::Output(exit_code : ExitStatus) -> Output {
   { stdout: b"", stderr: b"", exit_code, env: [], duration_ms: None, }
 }
 

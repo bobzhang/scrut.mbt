@@ -17,7 +17,7 @@ fn unhex(s : String) -> Bytes {
 
 ///|
 test "diff matches upstream" {
-  let maker = @rules.ExpectationMaker::new()
+  let maker = @rules.ExpectationMaker()
   let failures = []
   for c in diff_cases {
     let (exps, output, want) = c

@@ -70,7 +70,7 @@ pub(all) struct Output {
   env : Array[(String, String)]
   duration_ms : Int64?
 }
-pub fn Output::new(ExitStatus) -> Self
+pub fn Output::Output(ExitStatus) -> Self
 pub fn Output::to_error_string(Self, @text.Escaper) -> String
 
 pub(all) enum TestCaseError {

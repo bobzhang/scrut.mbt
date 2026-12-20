@@ -17,9 +17,9 @@ pub struct Diff {
   count_unmatched : Int32
   count_output_lines : Int32
 }
+pub fn Diff::Diff(Array[DiffLine]) -> Self
 pub fn Diff::debug_string(Self) -> String
 pub fn Diff::has_differences(Self) -> Bool
-pub fn Diff::new(Array[DiffLine]) -> Self
 
 pub enum DiffLine {
   MatchedExpectation(index~ : Int32, expectation~ : @rules.Expectation, lines~ : Array[(Int32, Bytes)])

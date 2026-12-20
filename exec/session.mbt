@@ -102,11 +102,11 @@ pub async fn execute_document(
             return TimedOut(index~, total=false, outputs~)
           }
         Skipped => return SkippedAt(index)
-        Detached => outputs.push(Output::new(Detached))
+        Detached => outputs.push(Output(Detached))
         Unknown => {
           outputs.push(output)
           while outputs.length() < testcases.length() {
-            outputs.push(Output::new(Unknown))
+            outputs.push(Output(Unknown))
           }
           break
         }
@@ -117,7 +117,7 @@ pub async fn execute_document(
     e =>
       Completed(
         outputs +
-        [{ ..Output::new(Unknown), stderr: @text.to_bytes(e.to_string()), }],
+        [{ ..Output(Unknown), stderr: @text.to_bytes(e.to_string()), }],
       )
   }
   result

@@ -119,7 +119,7 @@ pub struct Painter {
 }
 
 ///|
-pub fn Painter::new(color : Bool) -> Painter {
+pub fn Painter::Painter(color : Bool) -> Painter {
   { color, }
 }
 

@@ -212,7 +212,7 @@ fn Parser::parse_class(self : Parser) -> Unit raise GlobError {
 
 ///|
 /// Compile a pattern.
-pub fn Glob::new(pattern : String) -> Glob raise GlobError {
+pub fn Glob::Glob(pattern : String) -> Glob raise GlobError {
   let p : Parser = {
     glob: pattern,
     chars: pattern.to_array(),

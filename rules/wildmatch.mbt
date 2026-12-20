@@ -9,7 +9,7 @@ struct WildMatch {
 }
 
 ///|
-pub fn WildMatch::new(pattern : String) -> WildMatch {
+pub fn WildMatch::WildMatch(pattern : String) -> WildMatch {
   let out : Array[Char] = []
   for c in pattern {
     if c == '*' && out.length() > 0 && out[out.length() - 1] == '*' {

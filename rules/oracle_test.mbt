@@ -32,7 +32,7 @@ test "expectations match upstream" {
   let mut regex_unsupported = 0
   for c in rule_cases {
     let (cram, line, want, matches) = c
-    let maker = @rules.ExpectationMaker::new(cram_compat=cram)
+    let maker = @rules.ExpectationMaker(cram_compat=cram)
     let got = try maker.parse(line) catch {
       e => {
         if want != "ERR" && Show::to_string(e).contains("not supported") {

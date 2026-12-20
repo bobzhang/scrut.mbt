@@ -71,7 +71,7 @@ fn expectation_line(
     expectation + " (no-eol)"
   }
   let cram = outcome.format is Cram
-  let maker = @rules.ExpectationMaker::new(cram_compat=cram)
+  let maker = @rules.ExpectationMaker(cram_compat=cram)
   let reads_back = maker.parse(line).matches(bytes) catch { _ => false }
   if reads_back && !misread(line, first, cram) {
     line

@@ -267,8 +267,8 @@ pub fn parse_markdown(
   } else {
     @config.TestCaseConfig::default_markdown()
   }
-  let parser = LineParser::new(
-    @rules.ExpectationMaker::new(cram_compat~),
+  let parser = LineParser(
+    @rules.ExpectationMaker(cram_compat~),
     @config.TestCaseConfig::default_markdown(),
     allow_multiple_commands=false,
     allow_multiline_config=true,
@@ -323,8 +323,8 @@ pub fn parse_markdown(
 ///|
 /// Parse a Cram test document (`.t`).
 pub fn parse_cram(text : String) -> Document raise ParseError {
-  let parser = LineParser::new(
-    @rules.ExpectationMaker::new(cram_compat=true),
+  let parser = LineParser(
+    @rules.ExpectationMaker(cram_compat=true),
     @config.TestCaseConfig::default_cram(),
     allow_multiple_commands=true,
     allow_multiline_config=false,

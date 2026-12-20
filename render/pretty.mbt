@@ -18,7 +18,7 @@ pub(all) struct PrettyRenderer {
 }
 
 ///|
-pub fn PrettyRenderer::new(
+pub fn PrettyRenderer::PrettyRenderer(
   color~ : Bool = false,
   max_surrounding_lines~ : Int32 = default_surrounding_lines,
   absolute_line_numbers~ : Bool = false,
@@ -209,7 +209,7 @@ fn PrettyRenderer::render_malformed_output(
   } else {
     0
   }
-  let decorator = Decorator::new(
+  let decorator = Decorator(
     line_base +
     diff.count_output_lines.max(outcome.testcase.expectations().length()),
     self.color,
@@ -418,7 +418,7 @@ priv struct Decorator {
 }
 
 ///|
-fn Decorator::new(max_lines : Int32, color : Bool) -> Decorator {
+fn Decorator::Decorator(max_lines : Int32, color : Bool) -> Decorator {
   { width: max_lines.to_string().length(), color, }
 }
 

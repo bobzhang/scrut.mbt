@@ -19,7 +19,7 @@ pub(all) struct UpdateArgs {
 }
 
 ///|
-pub fn UpdateArgs::new(paths : Array[String]) -> UpdateArgs {
+pub fn UpdateArgs::UpdateArgs(paths : Array[String]) -> UpdateArgs {
   {
     paths,
     markdown_languages: default_markdown_languages.iter().collect(),
@@ -57,7 +57,7 @@ pub async fn run_update(
   term : Terminal,
   confirm : async (String) -> Bool,
 ) -> Int32 {
-  let parser = FileParser::new(
+  let parser = FileParser(
     args.match_markdown,
     args.match_cram,
     args.markdown_languages,
@@ -72,7 +72,7 @@ pub async fn run_update(
   let document_config = args.global.to_document_config()
   let testcase_config = args.global.to_testcase_config()
   let color = !args.global.no_color && term.colors
-  let s = @render.Painter::new(color)
+  let s = @render.Painter(color)
   let say = async fn(msg : String) {
     if term.progress {
       let msg = if args.global.no_color {
@@ -106,7 +106,7 @@ pub async fn run_update(
   }
   say("")
   let summary_color = !args.global.no_color && term.colors && is_terminal(1)
-  let p = @render.Painter::new(summary_color)
+  let p = @render.Painter(summary_color)
   let total = count_updated + count_skipped + count_unchanged
   let updated = if count_updated > 0 {
     p.green_bold("\{count_updated} updated")
@@ -271,7 +271,7 @@ async fn update_document(
     return Unchanged
   }
   // The changes, on stderr.
-  let renderer = @render.PrettyRenderer::new(
+  let renderer = @render.PrettyRenderer(
     color=!args.global.no_color && term.colors,
     absolute_line_numbers=args.absolute_line_numbers,
     summarize=false,

@@ -66,22 +66,22 @@ pub(all) struct CreateArgs {
   title : String
   global : GlobalArgs
 }
-pub fn CreateArgs::new(Array[String]) -> Self
+pub fn CreateArgs::CreateArgs(Array[String]) -> Self
 
 pub struct FileParser {
   match_markdown : Glob
   match_cram : Glob
   markdown_languages : Array[String]
 }
+pub fn FileParser::FileParser(String, String, Array[String]) -> Self raise AppError
 pub async fn FileParser::find_and_parse(Self, String, Array[String], Bool) -> Array[ParsedTestFile]
-pub fn FileParser::new(String, String, Array[String]) -> Self raise AppError
 
 pub struct Glob {
   pattern : String
   // private fields
 }
+pub fn Glob::Glob(String) -> Self raise GlobError
 pub fn Glob::is_match(Self, String) -> Bool
-pub fn Glob::new(String) -> Self raise GlobError
 pub fn Glob::to_string(Self) -> String
 
 pub(all) struct GlobalArgs {
@@ -134,7 +134,7 @@ pub(all) struct TestArgs {
   verbose : Bool
   global : GlobalArgs
 }
-pub fn TestArgs::new(Array[String]) -> Self
+pub fn TestArgs::TestArgs(Array[String]) -> Self
 
 pub(all) struct UpdateArgs {
   paths : Array[String]
@@ -150,7 +150,7 @@ pub(all) struct UpdateArgs {
   verbose : Bool
   global : GlobalArgs
 }
-pub fn UpdateArgs::new(Array[String]) -> Self
+pub fn UpdateArgs::UpdateArgs(Array[String]) -> Self
 
 // Type aliases
 

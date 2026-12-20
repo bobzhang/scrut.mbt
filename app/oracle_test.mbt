@@ -10,7 +10,7 @@ test "globs match like globset" {
   let failures = []
   for case in glob_cases {
     let (pattern, compiles, paths) = case
-    let glob = try @app.Glob::new(pattern) catch {
+    let glob = try @app.Glob(pattern) catch {
       _ => None
     } noraise {
       g => Some(g)

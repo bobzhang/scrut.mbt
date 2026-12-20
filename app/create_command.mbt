@@ -13,7 +13,7 @@ pub(all) struct CreateArgs {
 }
 
 ///|
-pub fn CreateArgs::new(command : Array[String]) -> CreateArgs {
+pub fn CreateArgs::CreateArgs(command : Array[String]) -> CreateArgs {
   {
     command,
     format: Markdown,
@@ -118,7 +118,7 @@ async fn create_document(
     @generate.GenerateError(messages) =>
       raise AppError(["generate formatted test document content", ..messages])
   }
-  let s = @render.Painter::new(!args.global.no_color && term.colors)
+  let s = @render.Painter(!args.global.no_color && term.colors)
   let say = async fn(msg : String) {
     if term.progress {
       let msg = if args.global.no_color {

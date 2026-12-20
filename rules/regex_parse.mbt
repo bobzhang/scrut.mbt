@@ -130,7 +130,7 @@ priv struct Parser {
 const NEST_LIMIT = 250
 
 ///|
-fn Parser::new(expression : String) -> Parser {
+fn Parser::Parser(expression : String) -> Parser {
   {
     pattern: expression.to_array(),
     expression,

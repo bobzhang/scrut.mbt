@@ -85,7 +85,7 @@ fn interpolate_expectation(
   if interpolated == expression {
     return e
   }
-  @rules.ExpectationMaker::new().make(
+  @rules.ExpectationMaker().make(
     kind,
     interpolated,
     optional,

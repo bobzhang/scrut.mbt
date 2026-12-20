@@ -182,9 +182,9 @@ fn start_failure(
 ) -> Output {
   let bytes = @text.to_bytes(message + "\n")
   if config.output_stream is Some(Combined) {
-    { ..Output::new(Code(code)), stdout: bytes, }
+    { ..Output(Code(code)), stdout: bytes, }
   } else {
-    { ..Output::new(Code(code)), stderr: bytes, }
+    { ..Output(Code(code)), stderr: bytes, }
   }
 }
 
@@ -420,6 +420,6 @@ pub async fn[X] run_detached(
   }
   match result {
     Some(msg) => start_failure(config, 126, "\{name}: \{msg}")
-    None => Output::new(Detached)
+    None => Output(Detached)
   }
 }

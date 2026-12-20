@@ -25,7 +25,7 @@ pub struct Diff {
 }
 
 ///|
-pub fn Diff::new(lines : Array[DiffLine]) -> Diff {
+pub fn Diff::Diff(lines : Array[DiffLine]) -> Diff {
   let mut matched = 0
   let mut unmatched = 0
   let mut output_lines = 0
@@ -200,7 +200,7 @@ pub fn diff(
   if line_index < lines.length() {
     diffs.push(UnexpectedLines(lines=range(line_index, lines.length())))
   }
-  Diff::new(diffs)
+  Diff(diffs)
 }
 
 ///|

@@ -140,10 +140,10 @@ pub fn Rule::make(
       if cram_glob {
         CramGlob(expression)
       } else {
-        Glob(WildMatch::new(expression))
+        Glob(WildMatch(expression))
       }
     }
-    "regex" | "re" => Regex(RegexMatcher::new(expression))
+    "regex" | "re" => Regex(RegexMatcher(expression))
     _ => raise RuleError("no rule maker for \{kind} registered")
   }
 }

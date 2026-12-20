@@ -11,7 +11,7 @@ priv struct XmlWriter {
 }
 
 ///|
-fn XmlWriter::new() -> XmlWriter {
+fn XmlWriter::XmlWriter() -> XmlWriter {
   { buf: StringBuilder(), depth: 0, line_break: false, }
 }
 
@@ -277,7 +277,7 @@ fn to_status(outcome : Outcome, styled : Bool) -> Status {
     Skipped => return SkippedCase("test case was not executed")
   }
   let detail = render_pretty(
-    PrettyRenderer::new(summarize=false),
+    PrettyRenderer(summarize=false),
     [outcome],
     styled~,
   )
@@ -346,7 +346,7 @@ pub fn render_junit(
       taken.insert(case.name)
     }
   }
-  let w = XmlWriter::new()
+  let w = XmlWriter()
   w.wrapped("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")
   let all_cases = []
   for suite in suites {

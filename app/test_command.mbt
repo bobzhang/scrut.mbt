@@ -101,7 +101,7 @@ pub(all) struct TestArgs {
 }
 
 ///|
-pub fn TestArgs::new(paths : Array[String]) -> TestArgs {
+pub fn TestArgs::TestArgs(paths : Array[String]) -> TestArgs {
   {
     paths,
     prepend: [],
@@ -145,7 +145,7 @@ fn prefix_with_directory(
 /// Run `scrut test`; returns the exit code (0, or 50 when a test case
 /// failed). Other failures raise.
 pub async fn run_test(args : TestArgs, term : Terminal) -> Int32 {
-  let parser = FileParser::new(
+  let parser = FileParser(
     args.match_markdown,
     args.match_cram,
     args.markdown_languages,
@@ -162,7 +162,7 @@ pub async fn run_test(args : TestArgs, term : Terminal) -> Int32 {
   let testcase_config = args.global.to_testcase_config()
   let current = current_directory()
   let color = !args.global.no_color && term.colors
-  let s = @render.Painter::new(color)
+  let s = @render.Painter(color)
   let say = async fn(msg : String) {
     if term.progress {
       let msg = if args.global.no_color {
@@ -195,7 +195,7 @@ pub async fn run_test(args : TestArgs, term : Terminal) -> Int32 {
   say("")
   let rendered = match args.renderer {
     Auto | Pretty => {
-      let renderer = @render.PrettyRenderer::new(
+      let renderer = @render.PrettyRenderer(
         color~,
         absolute_line_numbers=args.absolute_line_numbers,
         max_multiline_matched_lines=args.max_multiline_matched_lines,
@@ -279,7 +279,7 @@ async fn run_document(
     escaping,
     result,
   }
-  let empty_output = @exec.Output::new(Unknown)
+  let empty_output = @exec.Output(Unknown)
   // Outcomes of the test cases that ran, then the ones that did not as
   // skipped (upstream `handle_early_termination`).
   let early = (outputs : Array[@exec.Output], timed_out : Bool) => {

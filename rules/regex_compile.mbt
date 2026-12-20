@@ -453,7 +453,7 @@ fn Emitter::emit(self : Emitter, buf : StringBuilder, hir : Hir) -> Unit {
 ///|
 /// Parses and translates Rust `regex` syntax.
 fn compile_rust_regex(expression : String) -> Hir raise RuleError {
-  let parser = Parser::new(expression)
+  let parser = Parser(expression)
   let ast = parser.parse()
   let translator : Translator = {
     parser,

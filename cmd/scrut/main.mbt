@@ -242,7 +242,7 @@ fn parser_type(
 fn update_args(m : @argparse.Matches) -> @app.UpdateArgs raise UsageError {
   let languages = values(m, "markdown-languages")
   {
-    ..@app.UpdateArgs::new(values(m, "paths")),
+    ..@app.UpdateArgs(values(m, "paths")),
     markdown_languages: if languages.is_empty() {
       @app.default_markdown_languages.iter().collect()
     } else {
@@ -272,7 +272,7 @@ fn update_args(m : @argparse.Matches) -> @app.UpdateArgs raise UsageError {
 ///|
 fn create_args(m : @argparse.Matches) -> @app.CreateArgs raise UsageError {
   {
-    ..@app.CreateArgs::new(values(m, "shell_expression")),
+    ..@app.CreateArgs(values(m, "shell_expression")),
     format: parser_type("format", value(m, "format").unwrap_or("markdown")),
     output: value(m, "output").unwrap_or("-"),
     title: value(m, "title").unwrap_or("Command executes successfully"),
@@ -402,7 +402,7 @@ fn test_args(m : @argparse.Matches) -> @app.TestArgs raise UsageError {
   }
   let languages = values(m, "markdown-languages")
   {
-    ..@app.TestArgs::new(values(m, "test_file_paths")),
+    ..@app.TestArgs(values(m, "test_file_paths")),
     prepend: values(m, "prepend-test-file-paths"),
     append: values(m, "append-test-file-paths"),
     markdown_languages: if languages.is_empty() {

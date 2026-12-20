@@ -269,7 +269,9 @@ fn compile_core(
 }
 
 ///|
-pub fn RegexMatcher::new(expression : String) -> RegexMatcher raise RuleError {
+pub fn RegexMatcher::RegexMatcher(
+  expression : String,
+) -> RegexMatcher raise RuleError {
   let fixed = fixup_regex(expression)
   // The anchors take part in translation: upstream compiles `^expr$`, and a
   // leading quantifier repeats the `^`.

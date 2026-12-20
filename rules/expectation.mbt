@@ -52,7 +52,9 @@ pub struct ExpectationMaker {
 }
 
 ///|
-pub fn ExpectationMaker::new(cram_compat~ : Bool = false) -> ExpectationMaker {
+pub fn ExpectationMaker::ExpectationMaker(
+  cram_compat~ : Bool = false,
+) -> ExpectationMaker {
   { cram_glob: cram_compat, }
 }
 

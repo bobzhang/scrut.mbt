@@ -22,7 +22,7 @@ priv struct YamlEmitter {
 }
 
 ///|
-fn YamlEmitter::new() -> YamlEmitter {
+fn YamlEmitter::YamlEmitter() -> YamlEmitter {
   {
     buf: StringBuilder(),
     indent: -1,
@@ -575,7 +575,7 @@ fn YamlEmitter::write_literal(self : YamlEmitter, a : ScalarAnalysis) -> Unit {
 /// A serialized tree as `serde_yaml::to_string` writes it: one implicit
 /// document, block collections, and a final line break.
 pub fn json_to_yaml(value : @text.JsonValue) -> String {
-  let emitter = YamlEmitter::new()
+  let emitter = YamlEmitter()
   emitter.emit_node(value, mapping=false, simple_key=false)
   // DOCUMENT-END (implicit)
   emitter.write_indent()

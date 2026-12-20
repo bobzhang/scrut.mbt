@@ -49,13 +49,13 @@ pub fn Outcome::to_json(Self) -> @text.JsonValue
 pub struct Painter {
   color : Bool
 }
+pub fn Painter::Painter(Bool) -> Self
 pub fn Painter::blue(Self, String) -> String
 pub fn Painter::bold(Self, String) -> String
 pub fn Painter::green(Self, String) -> String
 pub fn Painter::green_bold(Self, String) -> String
 pub fn Painter::magenta(Self, String) -> String
 pub fn Painter::magenta_bold(Self, String) -> String
-pub fn Painter::new(Bool) -> Self
 pub fn Painter::red(Self, String) -> String
 pub fn Painter::red_bold(Self, String) -> String
 pub fn Painter::underlined(Self, String) -> String
@@ -69,7 +69,7 @@ pub(all) struct PrettyRenderer {
   summarize : Bool
   max_multiline_matched_lines : Int32
 }
-pub fn PrettyRenderer::new(color? : Bool, max_surrounding_lines? : Int32, absolute_line_numbers? : Bool, summarize? : Bool, max_multiline_matched_lines? : Int32) -> Self
+pub fn PrettyRenderer::PrettyRenderer(color? : Bool, max_surrounding_lines? : Int32, absolute_line_numbers? : Bool, summarize? : Bool, max_multiline_matched_lines? : Int32) -> Self
 pub fn PrettyRenderer::render(Self, Array[Outcome]) -> String
 
 // Type aliases

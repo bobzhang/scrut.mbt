@@ -42,7 +42,7 @@ priv struct LineParser {
 }
 
 ///|
-fn LineParser::new(
+fn LineParser::LineParser(
   maker : @rules.ExpectationMaker,
   default_config : @config.TestCaseConfig,
   allow_multiple_commands~ : Bool,

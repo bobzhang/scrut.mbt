@@ -56,16 +56,16 @@ pub struct FileParser {
 }
 
 ///|
-pub fn FileParser::new(
+pub fn FileParser::FileParser(
   match_markdown : String,
   match_cram : String,
   markdown_languages : Array[String],
 ) -> FileParser raise AppError {
-  let match_markdown = Glob::new(match_markdown) catch {
+  let match_markdown = Glob(match_markdown) catch {
     e =>
       raise AppError(["create file parser", "create markdown matcher", "\{e}"])
   }
-  let match_cram = Glob::new(match_cram) catch {
+  let match_cram = Glob(match_cram) catch {
     e => raise AppError(["create file parser", "create cram matcher", "\{e}"])
   }
   { match_markdown, match_cram, markdown_languages, }

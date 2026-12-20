@@ -85,9 +85,8 @@ pub fn rust_lines(text : String) -> Array[String] {
   let mut start = 0
   let n = text.length()
   for i in 0..<n {
-    if text.code_unit_at(i) == '\n'.to_int().to_uint16() {
-      let end = if i > start &&
-        text.code_unit_at(i - 1) == '\r'.to_int().to_uint16() {
+    if text[i] == '\n'.to_int().to_uint16() {
+      let end = if i > start && text[i - 1] == '\r'.to_int().to_uint16() {
         i - 1
       } else {
         i

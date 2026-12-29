@@ -24,7 +24,7 @@ import {
 /// `--wasm` tests the wasm build (run with moonrun, as `moonx` would) instead
 /// of the native one. Build both first with `moon build --target native
 /// --release` and `moon build --target wasm --release`.
-async fn main {
+fn main {
   let opts = parse_options(@env.args()[1:])
   let root = find_root()
   let oracle = Oracle::{

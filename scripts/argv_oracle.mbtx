@@ -15,7 +15,7 @@ import {
 /// words (or that bash failed). Prints the table argv/oracle_cases_test.mbt:
 ///
 ///     moonx scripts/argv_oracle.mbtx > argv/oracle_cases_test.mbt
-async fn main {
+fn main {
   // Globs must not match anything.
   let empty_dir = @fs.tmpdir(prefix="argv-oracle")
   let bash = find_bash()

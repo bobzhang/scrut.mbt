@@ -17,7 +17,7 @@ import {
 ///
 /// `--wasm` runs the wasm build with `moonrun` instead (as `moonx` would),
 /// on the documents that don't run `scrut.exe` themselves.
-async fn main {
+fn main {
   let args = @env.args()[1:].to_owned()
   let wasm = args.contains("--wasm")
   let extra = args.filter(a => a != "--wasm")

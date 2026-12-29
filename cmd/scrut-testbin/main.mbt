@@ -119,7 +119,7 @@ async fn run(command : Array[String]) -> Int32? {
 }
 
 ///|
-async fn main {
+fn main {
   let args = @env.args()[1:].to_owned()
   let mut start = 0
   for i in 0..<=args.length() {

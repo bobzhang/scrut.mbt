@@ -162,9 +162,9 @@ pub fn process_environment(
 }
 
 ///|
-async fn read_pipe(pipe : &@io.Reader, into : Buffer) -> Unit noraise {
+async fn read_pipe(pipe : &@io.BinaryReader, into : Buffer) -> Unit noraise {
   while true {
-    let chunk = pipe.read_some() catch { _ => break }
+    let chunk = pipe.read() catch { _ => break }
     match chunk {
       Some(bytes) => into.write_bytesview(bytes)
       None => break
@@ -232,59 +232,55 @@ pub async fn run_testcase(tc : @document.TestCase, context : Context) -> Output 
   let combined = config.output_stream is Some(Combined)
   let out_buf = Buffer()
   let err_buf = Buffer()
-  let (in_r, in_w) = @process.write_to_process() catch {
-    e => return start_failure(config, 126, "\{name}: \{e}")
-  }
-  let (out_r, out_w) = @process.read_from_process() catch {
-    e => return start_failure(config, 126, "\{name}: \{e}")
-  }
-  let (err_r, err_w) = if combined {
-    (None, out_w)
-  } else {
-    let (r, w) = @process.read_from_process() catch {
-      e => return start_failure(config, 126, "\{name}: \{e}")
-    }
-    (Some(r), w)
-  }
   let timeout_ms = config.timeout.map(d => d.as_millis())
   let mut spawn_error : String? = None
-  let status = @async.with_task_group(group => {
+  let mut status : ExitStatus = Unknown
+  @async.with_task_group(group => {
     let process = @process.spawn(
       group,
       program,
       args,
       extra_env~,
       inherit_env=false,
-      stdin=in_r,
-      stdout=out_w,
-      stderr=err_w,
+      stdin=FeedFromParent,
+      stdout=Collect,
+      stderr=if combined { DuplicateStdout } else { Collect },
       cwd~,
       cancel_handler=@process.hard_cancel(),
     ) catch {
       e => {
-        in_w.close()
         spawn_error = Some("\{name}: \{e}")
-        return Unknown
+        return
       }
     }
     group.spawn_bg(() => {
+      defer process.stdin.close()
       let data = config.stdin.unwrap_or("")
       if !data.is_empty() {
-        in_w.write(data) catch {
+        process.stdin.text.write(data) catch {
           _ => ()
         }
       }
-      in_w.close()
     })
-    let readers = [group.spawn(() => read_pipe(out_r, out_buf))]
-    if err_r is Some(r) {
-      readers.push(group.spawn(() => read_pipe(r, err_buf)))
+    let readers = [
+      group.spawn(() => {
+        defer process.stdout.close()
+        read_pipe(process.stdout, out_buf)
+      }),
+    ]
+    if !combined {
+      readers.push(
+        group.spawn(() => {
+          defer process.stderr.close()
+          read_pipe(process.stderr, err_buf)
+        }),
+      )
     }
     let code = match timeout_ms {
       Some(ms) => @async.with_timeout_opt(ms.to_int(), () => process.wait())
       None => Some(process.wait())
     }
-    match code {
+    status = match code {
       Some(code) => {
         for r in readers {
           r.wait() catch {
@@ -334,8 +330,8 @@ let shell_builtins : ReadOnlyArray[String] = [
 /// It runs in `group` and receives its kill signal when the group ends
 /// (the document is done); with `detached_kill_signal: disabled` it is left
 /// running.
-pub async fn[X] run_detached(
-  group : @async.TaskGroup[X],
+pub async fn run_detached(
+  group : @async.TaskGroup,
   tc : @document.TestCase,
   context : Context,
 ) -> Output {
@@ -368,26 +364,21 @@ pub async fn[X] run_detached(
     extra_env[e.0] = e.1
   }
   let args : Array[String] = command.argv[1:].iter().collect()
-  let null_device = if is_windows() { "NUL" } else { "/dev/null" }
   let result = try {
-    let (in_r, in_w) = @process.write_to_process()
-    in_w.close()
-    let out = @process.redirect_to_file(null_device)
-    let err = @process.redirect_to_file(null_device)
     match config.detached_kill_signal {
-      Some(Disabled) =>
-        ignore(
-          @process.spawn_orphan(
-            program,
-            args,
-            extra_env~,
-            inherit_env=false,
-            stdin=in_r,
-            stdout=out,
-            stderr=err,
-            cwd~,
-          ),
+      Some(Disabled) => {
+        let orphan = @process.spawn_orphan(
+          program,
+          args,
+          extra_env~,
+          inherit_env=false,
+          stdin=Empty,
+          stdout=Discard,
+          stderr=Discard,
+          cwd~,
         )
+        orphan.close()
+      }
       signal => {
         let handler = match signal {
           Some(Enabled("kill")) => @process.hard_cancel()
@@ -404,9 +395,9 @@ pub async fn[X] run_detached(
             args,
             extra_env~,
             inherit_env=false,
-            stdin=in_r,
-            stdout=out,
-            stderr=err,
+            stdin=Empty,
+            stdout=Discard,
+            stderr=Discard,
             cwd~,
             cancel_handler=handler,
             no_wait=true,

@@ -71,7 +71,7 @@ async fn run(command : Array[String]) -> Int32? {
   match command {
     [] => None
     ["echo", .. words] => {
-      @stdio.stdout.write(words.join(" ") + "\n")
+      @stdio.stdout.text.write(words.join(" ") + "\n")
       None
     }
     ["print", text] => {
@@ -89,18 +89,18 @@ async fn run(command : Array[String]) -> Int32? {
     ["env", .. names] => {
       let env = @env.get_env_vars()
       for name in names {
-        @stdio.stdout.write(env.get(name).unwrap_or("") + "\n")
+        @stdio.stdout.text.write(env.get(name).unwrap_or("") + "\n")
       }
       None
     }
     ["pwd"] => {
-      @stdio.stdout.write(@fs.realpath(".") + "\n")
+      @stdio.stdout.text.write(@fs.realpath(".") + "\n")
       None
     }
     ["ls", .. dir] => {
       let dir = dir.get(0).unwrap_or(".")
       for entry in @fs.readdir(dir, include_hidden=true, sort=true) {
-        @stdio.stdout.write(entry + "\n")
+        @stdio.stdout.text.write(entry + "\n")
       }
       None
     }
@@ -110,7 +110,7 @@ async fn run(command : Array[String]) -> Int32? {
     }
     ["exit", code] => Some(@string.parse_int(code))
     _ => {
-      @stdio.stderr.write(
+      @stdio.stderr.text.write(
         "scrut-testbin: unknown command: \{command.join(" ")}\n",
       )
       Some(2)

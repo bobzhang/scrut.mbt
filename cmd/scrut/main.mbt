@@ -286,8 +286,8 @@ async fn confirm(question : String) -> Bool {
   if !@app.is_terminal(2) {
     raise UsageError("IO error: not a terminal")
   }
-  @stdio.stderr.write("\{question} [y/N] ")
-  let answer = @stdio.stdin.read_until("\n")
+  @stdio.stderr.text.write("\{question} [y/N] ")
+  let answer = @stdio.stdin.text.read_until("\n")
   match answer {
     Some(a) => {
       let a = a.trim(chars=" \t\r").to_lower()
@@ -299,8 +299,7 @@ async fn confirm(question : String) -> Bool {
 
 ///|
 async fn read_stdin() -> String {
-  let data = @stdio.stdin.read_all()
-  data.text()
+  @stdio.stdin.text.read_all()
 }
 
 ///|
@@ -427,12 +426,12 @@ fn test_args(m : @argparse.Matches) -> @app.TestArgs raise UsageError {
 
 ///|
 async fn write_stdout(text : String) -> Unit {
-  @stdio.stdout.write(text)
+  @stdio.stdout.text.write(text)
 }
 
 ///|
 async fn write_stderr(text : String) -> Unit {
-  @stdio.stderr.write(text)
+  @stdio.stderr.text.write(text)
 }
 
 ///|
@@ -453,23 +452,23 @@ async fn main_async() -> Unit {
       Some(("create", sub)) =>
         @app.run_create(create_args(sub), term, read_stdin)
       _ => {
-        @stdio.stderr.write(root_command().render_help())
+        @stdio.stderr.text.write(root_command().render_help())
         2
       }
     }
   } catch {
     UsageError("IO error: not a terminal" as msg) => {
-      @stdio.stderr.write("Error: \{msg}\n")
+      @stdio.stderr.text.write("Error: \{msg}\n")
       1
     }
     UsageError(msg) => {
-      @stdio.stderr.write(
+      @stdio.stderr.text.write(
         "error: \{msg}\n\nFor more information, try '--help'.\n",
       )
       2
     }
     e => {
-      @stdio.stderr.write("Error: \{e}\n")
+      @stdio.stderr.text.write("Error: \{e}\n")
       1
     }
   }

@@ -135,10 +135,10 @@ async fn FileParser::read_test_contents(
       self.read_test_contents(path_join(path, entry), into)
     }
   } else if self.accept(path) {
-    let data = @fs.read_file(path) catch {
+    let data = @fs.read_binary(path) catch {
       e => raise AppError(["read contents from test document", "\{e}"])
     }
-    let bytes = @text.replace_crlf(data.binary())
+    let bytes = @text.replace_crlf(data)
     match @text.utf8_string(bytes) {
       Some(text) => into.push((path, text))
       None => raise AppError(["content file `\{path}` is not utf-8 encoded"])

@@ -142,12 +142,12 @@ async fn TestEnvironment::new(
 /// Remove what scrut created (upstream does this on drop).
 async fn TestEnvironment::cleanup(self : TestEnvironment) -> Unit noraise {
   if self.tmp_kind is Ephemeral {
-    @fs.rmdir(self.tmp_directory, recursive=true) catch {
+    @fs.remove(self.tmp_directory, recursive=true) catch {
       _ => ()
     }
   }
   if self.work_kind is Ephemeral {
-    @fs.rmdir(self.work_directory, recursive=true) catch {
+    @fs.remove(self.work_directory, recursive=true) catch {
       _ => ()
     }
   }

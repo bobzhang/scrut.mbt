@@ -6,7 +6,7 @@ import {
   "bobzhang/scrut/diff",
   "bobzhang/scrut/document",
   "bobzhang/scrut/text",
-  "moonbitlang/async",
+  "moonbitlang/core/async",
   "moonbitlang/core/debug",
 }
 
@@ -23,7 +23,7 @@ pub fn process_environment(@config.TestCaseConfig, Array[(String, String)]) -> A
 
 pub fn render_output(@config.TestCaseConfig, BytesView) -> Bytes
 
-pub async fn[X] run_detached(@async.TaskGroup[X], @document.TestCase, Context) -> Output
+pub async fn run_detached(@async.TaskGroup, @document.TestCase, Context) -> Output
 
 pub async fn run_testcase(@document.TestCase, Context) -> Output
 

@@ -134,7 +134,7 @@ async fn create_document(
     (term.write_out)(generated)
   } else {
     say("✍️ \{s.blue(args.output)}: Writing generated test document")
-    @fs.write_file(args.output, generated, create_mode=CreateOrTruncate) catch {
+    @fs.write_text(args.output, generated, create_mode=CreateOrTruncate) catch {
       e => raise AppError(["write to output", "\{e}"])
     }
   }

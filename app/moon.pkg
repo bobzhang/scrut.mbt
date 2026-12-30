@@ -5,8 +5,8 @@ import {
   "bobzhang/scrut/exec",
   "bobzhang/scrut/render",
   "bobzhang/scrut/generate",
-  "moonbitlang/async",
-  "moonbitlang/async/fs",
+  "moonbitlang/core/async",
+  "moonbitlang/core/async/fs",
   "moonbitlang/core/env",
   "moonbitlang/core/random",
   "moonbitlang/core/list",
@@ -15,7 +15,7 @@ import {
 import {
   "bobzhang/scrut/app",
   "bobzhang/scrut/text",
-  "moonbitlang/async",
+  "moonbitlang/core/async",
 } for "test"
 
 options(

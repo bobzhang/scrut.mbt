@@ -310,7 +310,7 @@ async fn update_document(
       return SkippedDocument
     }
   }
-  @fs.write_file(output_path, updated, create_mode=CreateOrTruncate) catch {
+  @fs.write_text(output_path, updated, create_mode=CreateOrTruncate) catch {
     e =>
       raise AppError([
         "overwrite existing document in \{rust_debug_string(doc.path)}",
@@ -332,6 +332,6 @@ async fn update_document(
 ///|
 /// A document's text as parsed (CRLF line endings replaced).
 async fn read_document(path : String) -> String {
-  let data = @fs.read_file(path)
-  @text.utf8_string(@text.replace_crlf(data.binary())).unwrap_or("")
+  let data = @fs.read_binary(path)
+  @text.utf8_string(@text.replace_crlf(data)).unwrap_or("")
 }

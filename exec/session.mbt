@@ -54,7 +54,8 @@ pub async fn execute_document(
     Some(@async.now() + total_timeout.as_millis())
   }
   let outputs : Array[Output] = []
-  let result = @async.with_task_group(group => {
+  let mut result : ExecutionResult = Completed(outputs)
+  @async.with_task_group(group => {
     for index, testcase in testcases {
       let mut config = testcase.config.with_defaults_from(
         context.config.defaults,
@@ -86,22 +87,29 @@ pub async fn execute_document(
       match output.exit_code {
         Code(code) => {
           if code == config.skip_document_code_or_default() {
-            return SkippedAt(index)
+            result = SkippedAt(index)
+            return
           }
           outputs.push(output)
           if config.fail_fast is Some(true) && validate(tc, output) is Err(_) {
-            return FailedAt(index~, outputs~)
+            result = FailedAt(index~, outputs~)
+            return
           }
         }
         Timeout(_) =>
           if is_global {
             outputs.push({ ..output, exit_code: Timeout(total_timeout), })
-            return TimedOut(index~, total=true, outputs~)
+            result = TimedOut(index~, total=true, outputs~)
+            return
           } else {
             outputs.push(output)
-            return TimedOut(index~, total=false, outputs~)
+            result = TimedOut(index~, total=false, outputs~)
+            return
           }
-        Skipped => return SkippedAt(index)
+        Skipped => {
+          result = SkippedAt(index)
+          return
+        }
         Detached => outputs.push(Output(Detached))
         Unknown => {
           outputs.push(output)
@@ -112,10 +120,10 @@ pub async fn execute_document(
         }
       }
     }
-    Completed(outputs)
+    result = Completed(outputs)
   }) catch {
     e =>
-      Completed(
+      result = Completed(
         outputs +
         [{ ..Output(Unknown), stderr: @text.to_bytes(e.to_string()), }],
       )

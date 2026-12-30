@@ -1,12 +1,12 @@
 import {
-  "moonbitlang/async",
+  "moonbitlang/core/async",
   "bobzhang/scrut" @lib,
   "bobzhang/scrut/app",
   "bobzhang/scrut/render",
   "bobzhang/scrut/text",
   "bobzhang/scrut/document",
   "moonbitlang/core/argparse",
-  "moonbitlang/async/stdio",
+  "moonbitlang/core/async/stdio",
   "moonbitlang/core/env",
 }
 
